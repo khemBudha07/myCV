@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Khem Budha</title>
+
+    <style>
+
+        /* GENERAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #e8e8e8;
+            color: #333;
+            padding: 30px 15px;
+        }
+
+        .resume {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            display: grid;
+            grid-template-columns: 35% 65%;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+        }
+
+        /* HEADER */
+
+        header {
+            grid-column: 1 / 3;
+            height: 190px;
+            background: #34343c;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding-left: 38%;
+            position: relative;
+        }
+
+        .profile-photo {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            left: 6%;
+            top: 50%;
+            transform: translateY(-50%);
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+        }
+
+        .header-info h1 {
+            font-size: 38px;
+            letter-spacing: 3px;
+        }
+
+        .header-info p {
+            color: #ddd;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        /* SIDEBAR */
+
+        aside {
+            background: #ededee;
+            padding: 50px 25px;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section h2 {
+            font-size: 19px;
+            color: #292929;
+            margin-bottom: 13px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+
+        .section h2 i {
+            font-style: normal;
+            margin-right: 7px;
+        }
+
+        aside p,
+        aside li {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+            overflow-wrap: anywhere;
+        }
+
+        aside p {
+            text-align: justify;
+        }
+
+        aside ul,
+        aside ol {
+            padding-left: 22px;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            padding: 50px 35px;
+        }
+
+        main p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* EDUCATION TABLE */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #e8e8e8;
+            color: #333;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px 7px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        td {
+            color: #555;
+        }
+
+        /* PROJECTS / EXPERIENCE */
+
+        dl dt {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 6px;
+            border-left: 3px solid #555;
+            padding-left: 10px;
+        }
+
+        dl dd {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+            margin: 0 0 20px 13px;
+        }
+
+        /* RESPONSE FORM */
+
+        .response-section {
+            grid-column: 1 / 3;
+            background: #f1f1f1;
+            padding: 35px 45px;
+            border-top: 1px solid #ddd;
+        }
+
+        .response-section h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .response-section > p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #555;
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .full {
+            grid-column: 1 / 3;
+        }
+
+        button {
+            background: #34343c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
+            margin-top: 18px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        #status {
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            grid-column: 1 / 3;
+            background: #34343c;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .resume {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                grid-column: 1;
+                height: 240px;
+                padding: 0 10px 20px;
+                justify-content: center;
+                align-items: flex-end;
+                text-align: center;
+            }
+
+            .profile-photo {
+                width: 110px;
+                height: 110px;
+                left: 50%;
+                top: 15px;
+                transform: translateX(-50%);
+            }
+
+            .header-info h1 {
+                font-size: 29px;
+            }
+
+            .header-info p {
+                font-size: 14px;
+            }
+
+            aside,
+            main {
+                padding: 30px 25px;
+            }
+
+            .response-section {
+                grid-column: 1;
+                padding: 30px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: 1;
+            }
+
+            footer {
+                grid-column: 1;
+            }
+
+            table {
+                min-width: 420px;
+            }
+        }
+
+        /* PRINT SETTINGS */
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .resume {
+                width: 210mm;
+                max-width: none;
+                box-shadow: none;
+            }
+
+            .response-section,
+            .print-button {
+                display: none;
+            }
+
+            header,
+            aside,
+            footer {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="resume">
+
+    <!-- PERSONAL HEADER -->
+
+    <header>
+
+        <img src="C:\Users\khemr\OneDrive\사진\Screenshots\khem.png"
+             alt="Khem Budha Profile Photo"
+             class="profile-photo"
+             style="background-color: #ddd;">
+
+        <div class="header-info">
+            <h1>Khem Budha</h1>
+            <p>Computer Engineering Student</p>
+        </div>
+
+    </header>
+
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside>
+
+        <!-- A. PERSONAL INFORMATION -->
+
+        <section class="section">
+
+            <h2><i>●</i> Personal Information</h2>
+
+            <p><strong>Name:</strong> Khem Budha</p>
+            <p><strong>Email:</strong> khembudha07.np@gmail.com</p>
+            <p><strong>Phone:</strong> +977-9825689359</p>
+            <p><strong>Address:</strong> Kathmandu, Nepal</p>
+
+        </section>
+
+
+        <!-- D. SKILLS -->
+
+        <section class="section">
+
+            <h2><i>⚙</i> Skills</h2>
+
+            <ol>
+                <li>HTML and CSS</li>
+                <li>JavaScript</li>
+                <li>Python Programming</li>
+                <li>C Programming</li>
+                <li>SQL / Database</li>
+                <li>Problem Solving</li>
+            </ol>
+
+        </section>
+
+
+        <!-- H. HOBBIES AND INTERESTS -->
+
+        <section class="section">
+
+            <h2><i>✧</i> Hobbies & Interests</h2>
+
+            <ul>
+                <li>Reading Books</li>
+                <li>Programming</li>
+                <li>Gaming</li>
+                <li>Technology</li>
+                <li>Learning New Skills</li>
+            </ul>
+
+        </section>
+
+
+        <!-- I. LANGUAGES -->
+
+        <section class="section">
+
+            <h2><i>文</i> Languages</h2>
+
+            <ul>
+                <li>Nepali</li>
+                <li>English</li>
+                <li>Hindi</li>
+            </ul>
+
+        </section>
+
+
+    </aside>
+
+
+    <!-- RIGHT MAIN CONTENT -->
+
+    <main>
+
+        <!-- B. CAREER OBJECTIVE -->
+
+        <section class="section">
+
+            <h2>Career Objective</h2>
+
+            <p>
+                I am a motivated Computer Engineering student
+                interested in software development and modern
+                technologies. My goal is to improve my technical
+                knowledge, gain practical experience, and use my
+                skills to develop useful solutions to real-world
+                problems.
+            </p>
+
+        </section>
+
+
+        <!-- C. EDUCATION -->
+
+        <section class="section">
+
+            <h2>Education</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Institution</th>
+                            <th>Level</th>
+                            <th>Year</th>
+                            <th>Major Subject</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Jyoti English Boarding School</td>
+                            <td>SEE</td>
+                            <td>2021</td>
+                            <td>General</td>
+                        </tr>
+
+                        <tr>
+                            <td>Sudur Paschimanchal Academy College</td>
+                            <td>+2</td>
+                            <td>2022-2024</td>
+                            <td>Science</td>
+                        </tr>
+
+                        <tr>
+                            <td>Sagarmatha Engineering College</td>
+                            <td>Bachelor</td>
+                            <td>2024-Present</td>
+                            <td>Computer Engineering</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- E. PROJECTS / EXPERIENCE -->
+
+        <section class="section">
+
+            <h2>Projects / Experience</h2>
+
+            <dl>
+
+                <dt>Personal Portfolio Website</dt>
+
+                <dd>
+                    Developed a personal website to showcase
+                    personal information, skills, and projects
+                    using HTML and CSS.
+                    <br>
+                    <strong>Role:</strong> Front-End Developer
+                </dd>
+
+
+                <dt>Student Management System</dt>
+
+                <dd>
+                    Created a basic application to manage
+                    student records using programming and
+                    database concepts.
+                    <br>
+                    <strong>Role:</strong> Student Developer
+                </dd>
+
+
+                <dt>Data Analysis Project</dt>
+
+                <dd>
+                    Analyzed sample datasets and created
+                    visualizations using Python libraries.
+                    <br>
+                    <strong>Role:</strong> Data Analyst
+                </dd>
+
+            </dl>
+
+        </section>
+
+
+        <!-- ADDITIONAL INFORMATION -->
+
+        <section class="section">
+
+            <h2>Personal Strengths</h2>
+
+            <p>
+                Quick learner, responsible, creative thinker,
+                and comfortable working independently or
+                as part of a team.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- J. RESPONSE FORM -->
+
+    <section class="response-section">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            Have a question or opportunity?
+            Feel free to send me a message.
+        </p>
+
+        <form id="responseForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="name">Name</label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input type="number"
+                           id="phone"
+                           placeholder="Enter your phone number"
+                           required>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label for="message">Message</label>
+
+                    <textarea id="message"
+                              placeholder="Write your message..."
+                              required></textarea>
+
+                </div>
+
+            </div>
+
+            <button type="submit">Submit</button>
+
+            <p id="status"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Khem Budha | All Rights Reserved</p>
+
+    </footer>
+
+</div>
+
+
+<!-- PRINT BUTTON -->
+
+<div class="print-button" style="text-align: center; margin: 25px;">
+
+    <button onclick="window.print()">
+        Print / Save CV as PDF
+    </button>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Select the response form
+
+    const form = document.getElementById("responseForm");
+
+
+    // Handle form submission
+
+    form.addEventListener("submit", function(event) {
+
+        // Prevent page reload
+
+        event.preventDefault();
+
+
+        // Get input values
+
+        let name = document.getElementById("name").value.trim();
+
+        let email = document.getElementById("email").value.trim();
+
+        let phone = document.getElementById("phone").value.trim();
+
+        let message = document.getElementById("message").value.trim();
+
+        let status = document.getElementById("status");
+
+
+        // Validate name
+
+        if (name.length < 3) {
+
+            status.style.color = "red";
+            status.innerText = "Please enter a valid name.";
+
+            return;
+        }
+
+
+        // Validate email
+
+        if (!email.includes("@") || !email.includes(".")) {
+
+            status.style.color = "red";
+            status.innerText = "Please enter a valid email address.";
+
+            return;
+        }
+
+
+        // Validate phone number
+
+        if (phone === "" || !/^\d+$/.test(phone)) {
+
+            status.style.color = "red";
+            status.innerText = "Please enter a valid phone number.";
+
+            return;
+        }
+
+
+        // Validate message
+
+        if (message.length < 5) {
+
+            status.style.color = "red";
+            status.innerText = "Please enter a longer message.";
+
+            return;
+        }
+
+
+        // Display success message
+
+        status.style.color = "green";
+
+        status.innerText =
+            "Thank you! Your response has been submitted successfully.";
+
+
+        // Reset the form
+
+        form.reset();
+
+    });
+
+</script>
+
+</body>
+</html>
